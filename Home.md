@@ -7,7 +7,15 @@
 
 ### 교재
 
-게임 프로그래머를 위한 수학과 OpenGL 프로그래밍 - 강영민 지음 / GS인터비전 (출판사)
+Shader:
+
+OpenGL 4.0 Shading Language Cookbook (https://github.com/dknife/201802_GPUProgramming/blob/master/David%20Wolff%20-%20OpenGL%204.0%20Shading%20Language%20Cookbook%20(2).pdf)
+
+CUDA:
+
+not yet decided
+
+
 
 
 #### 실습 환경
