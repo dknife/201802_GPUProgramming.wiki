@@ -9,7 +9,7 @@
 
 Shader:
 
-OpenGL 4.0 Shading Language Cookbook (https://github.com/dknife/201802_GPUProgramming/blob/master/David%20Wolff%20-%20OpenGL%204.0%20Shading%20Language%20Cookbook%20(2).pdf)
+OpenGL 4.0 Shading Language Cookbook (https://github.com/dknife/201802_GPUProgramming/raw/master/David%20Wolff%20-%20OpenGL%204.0%20Shading%20Language%20Cookbook%20(2).pdf)
 
 CUDA:
 
