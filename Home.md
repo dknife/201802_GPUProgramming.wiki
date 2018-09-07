@@ -48,4 +48,6 @@ not yet decided
 
 [[실습1|201802GraduateGPUProgramming_OpenGLTest]]
 
+[[실습2|201802GraduateGPUProgramming_OpenGLSLTest]]
+
 
