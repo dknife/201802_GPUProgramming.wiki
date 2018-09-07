@@ -42,6 +42,28 @@ not yet decided
 
 64 bit dll (freeglut.dll) >> C:\Windows\System32
 
+
+### Talk Schedule 
+
+Talk 1 - Getting Started with GLSL : 김재흠
+
+Talk 2 - A Basics of GLSL Shaders : 박성희
+
+Talk 3 - Lighting Shading Effects and Optimization : 한명우
+
+Talk 4 - Using Textures : 현기우
+
+Talk 5 - Image Processing and Scree-space techniques : 이동협
+
+Talk 6 - Using Geometry and Tessellation Shader : 김동훈
+
+Talk 7 - Shadows : 보니 라빙히사 (Boney Labinghisa)
+
+---
+
+Talk 8 - Cuda Introduction : 강영민
+
+
 ### Labs
 
 #### Lab 1 - OpenGL Environments
