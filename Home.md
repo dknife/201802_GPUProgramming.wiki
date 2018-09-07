@@ -46,6 +46,6 @@ not yet decided
 
 #### Lab 1 - OpenGL Environments
 
-[실습1|201802GraduateGPUProgramming_OpenGLTest]
+[[실습1|201802GraduateGPUProgramming_OpenGLTest]]
 
 
