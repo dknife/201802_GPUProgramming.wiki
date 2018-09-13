@@ -79,3 +79,6 @@ Talk 8 - Cuda Introduction : 강영민
 [[실습 1 - OpenGL Basics|201802GraduateGPUProgramming_GLSL_Start]]
 
 [[실습 2 - OpenGL Animation|201802GraduateGPUProgramming_GLSL_Start_ani]]
+
+[[실습 3 - Shader|201802GraduateGPUProgramming_GLSL_Start_shaderLoading]]
+
