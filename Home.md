@@ -73,3 +73,7 @@ Talk 8 - Cuda Introduction : 강영민
 [[실습2|201802GraduateGPUProgramming_OpenGLSLTest]]
 
 
+
+#### Lab 2 - Getting started with GLSL 
+
+[[실습1|201802GraduateGPUProgramming_GLSL_Start]]
