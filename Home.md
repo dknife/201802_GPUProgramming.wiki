@@ -68,12 +68,14 @@ Talk 8 - Cuda Introduction : 강영민
 
 #### Lab 1 - OpenGL Environments
 
-[[실습1|201802GraduateGPUProgramming_OpenGLTest]]
+[[실습 1|201802GraduateGPUProgramming_OpenGLTest]]
 
-[[실습2|201802GraduateGPUProgramming_OpenGLSLTest]]
+[[실습 2|201802GraduateGPUProgramming_OpenGLSLTest]]
 
 
 
 #### Lab 2 - Getting started with GLSL 
 
-[[실습1|201802GraduateGPUProgramming_GLSL_Start]]
+[[실습 1 - OpenGL Basics|201802GraduateGPUProgramming_GLSL_Start]]
+
+[[실습 2 - OpenGL Animation|201802GraduateGPUProgramming_GLSL_Start_ani]]
