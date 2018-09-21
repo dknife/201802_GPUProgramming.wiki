@@ -87,3 +87,6 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[실습 3 - drawing code|201802GraduateGPUProgramming_GLSL_Start_shaderLoading2]]
 
+#### Lab 3 - WxPython
+
+[[실습 1 - OpenGL Basics|201802GraduateGPUProgramming_wxPython]]
