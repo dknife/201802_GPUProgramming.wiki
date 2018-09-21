@@ -91,6 +91,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[실습 1 - OpenGL Basics|201802GraduateGPUProgramming_lab0]]
 
+[[실습 2 - OpenGL Shaders|201802GraduateGPUProgramming_lab1]]
+
 
 
 
