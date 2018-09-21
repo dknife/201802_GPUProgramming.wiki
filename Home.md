@@ -85,3 +85,5 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[실습 3 - Shader|201802GraduateGPUProgramming_GLSL_Start_shaderLoading]]
 
+[[실습 3 - drawing code|201802GraduateGPUProgramming_GLSL_Start_shaderLoading2]]
+
