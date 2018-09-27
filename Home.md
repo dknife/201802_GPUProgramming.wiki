@@ -95,6 +95,9 @@ Talk 8 - Cuda Introduction : 강영민
 
 
 
+#### Lab 4 - Shader Programming Test Environments
+
+[[Lab 4-1 - Basic Code|201802GraduateGPUProgramming_lab0401]]
 
 ------------
 [[실습 1 - OpenGL with wxPython|201802GraduateGPUProgramming_wxPython]]
