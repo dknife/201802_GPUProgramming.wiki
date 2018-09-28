@@ -200,12 +200,16 @@ class MyPanel(wx.Panel) :
         self.shaderButton = wx.Button(self, wx.ID_ANY, "Shader On/Off",
                                       pos=(1030, 20), size=(200, 40), style=0)
         self.Bind(wx.EVT_BUTTON, self.OnShaderButton, self.shaderButton)
+        self.shaderLabel = wx.StaticText(self, -1, pos=(1030, 60), style=wx.ALIGN_CENTER)
+        self.shaderLabel.SetLabel("currently the shader is off")
 
     def OnShaderButton(self, event):
         if self.canvas.bDrawWithShader == False :
             self.canvas.bDrawWithShader = True
+            self.shaderLabel.SetLabel("currently the shader is ON")
         else:
             self.canvas.bDrawWithShader = False
+            self.shaderLabel.SetLabel("currently the shader is off")
 
 class OpenGLCanvas(glcanvas.GLCanvas):
     def __init__(self, parent) :
@@ -249,6 +253,7 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         glLoadIdentity()
         gluLookAt(1,1,1, 0, 0, 0, 0,1,0)
         self.light.setLightPoisition()
+
 
         glRotatef(self.angle, 0,1,0)
 
