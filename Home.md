@@ -101,6 +101,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 4-2 - Normals|201802GraduateGPUProgramming_lab0402]]
 
+[[Lab 4-3 - Light|201802GraduateGPUProgramming_lab0403]]
+
 ------------
 [[실습 1 - OpenGL with wxPython|201802GraduateGPUProgramming_wxPython]]
 
