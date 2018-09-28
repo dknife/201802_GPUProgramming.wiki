@@ -189,7 +189,7 @@ class Surface :
             for j in range(0, self.nH) :
                 x = self.verts[j * self.nW + i, 0] = float(i) / (self.nW-1) - 0.5
                 z = self.verts[j * self.nW + i, 2] = float(j) / (self.nH - 1) - 0.5
-                self.verts[j * self.nW + i, 1] = rnd.randint(0,100)/5000.0 + 0.1*math.sin(7.5*(x*z+z+x))
+                self.verts[j * self.nW + i, 1] = 0.05 * math.sin(20.5 * (x * z + z + x))
 
 
         triangleNumber = 0
@@ -263,11 +263,11 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         self.SetCurrent(self.context)
         self.Bind(wx.EVT_PAINT, self.OnDraw)
         self.Bind(wx.EVT_IDLE, self.OnIdle)
-        self.mySurface = Surface(30,50)
+        self.mySurface = Surface(50,50)
         self.light = Light.Light()
         self.light.setLight()
         self.light.setMaterial()
-        self.myShader = Shader.Shader("vertexSimple", "fragmentSimple")
+        self.myShader = Shader.Shader("perPixel.vs", "perPixel.fs")
 
         self.light.turnOn()
         self.InitGL()
