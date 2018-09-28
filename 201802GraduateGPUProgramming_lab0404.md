@@ -65,3 +65,19 @@ class Shader(object):
     def end(self):
         glUseProgram(0)
 ```
+
+#### vertexSimple
+```
+void main(void)
+{
+   gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
+}
+```
+
+#### fragmentSimple
+```
+void main (void)
+{
+   gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);
+}
+```
