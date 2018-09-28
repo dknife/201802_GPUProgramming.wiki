@@ -49,6 +49,8 @@ import numpy as np
 import random as rnd
 import math
 
+import Light
+
 class Surface :
     def __init__(self, nW, nH):
         self.nParticles = nW*nH
@@ -125,6 +127,11 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         self.Bind(wx.EVT_PAINT, self.OnDraw)
         self.Bind(wx.EVT_IDLE, self.OnIdle)
         self.mySurface = Surface(30,50)
+        self.light = Light.Light()
+        self.light.setLight()
+        self.light.setMaterial()
+
+        self.light.turnOn()
         self.InitGL()
 
     def InitGL(self):
@@ -134,6 +141,7 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         gluPerspective(60, self.aspect_ratio, 0.1, 100.0)
         glViewport(0,0,self.size[0], self.size[1])
         self.mySurface.resetVerts()
+        glEnable(GL_DEPTH_TEST)
 
     def OnDraw(self, event):
         # clear color and depth buffers
@@ -146,8 +154,9 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         glMatrixMode(GL_MODELVIEW)
         glLoadIdentity()
         gluLookAt(1,1,1, 0, 0, 0, 0,1,0)
-        glRotatef(self.angle, 0,1,0)
+        self.light.setLightPoisition()
 
+        glRotatef(self.angle, 0,1,0)
         self.mySurface.drawSurface()
 
         self.SwapBuffers()
