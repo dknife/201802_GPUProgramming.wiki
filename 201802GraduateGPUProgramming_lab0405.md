@@ -1,3 +1,36 @@
+#### myShading.vs
+```
+varying out vec3 N;
+varying out vec3 V;
+void main(void)
+{
+   N = normalize(gl_NormalMatrix * gl_Normal);
+   V = vec3(gl_ModelViewMatrix * gl_Vertex);
+   gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
+}
+```
+
+#### myShading.fs
+```
+varying in vec3 N;
+varying in vec3 V;
+
+const float PI = 3.141592;
+
+void main (void)
+{
+    N = normalize(N);
+    vec3 L = normalize(gl_LightSource[0].position.xyz - V);
+    vec3 E = normalize(-V);
+    vec3 R = normalize(-reflect(L,N));
+    vec3 H = (N+L)/2.0;
+    vec2 alpha = vec2(10.0, 10.0);
+    float d = alpha.x*H.x*H.x + alpha.y*H.y*H.y;
+    float brdf = min( 0.5*((1.0-d)*cos(2.0*PI*sqrt(d)) + 1.0),  1.0);
+    gl_FragColor = brdf * vec4(1.0, 1.0, 0.0, 1.0);
+}
+```
+
 #### perPixel.vs
 ```
 varying out vec3 N;
@@ -267,7 +300,7 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         self.light = Light.Light()
         self.light.setLight()
         self.light.setMaterial()
-        self.myShader = Shader.Shader("perPixel.vs", "perPixel.fs")
+        self.myShader = Shader.Shader("myShading.vs", "myShading.fs")
 
         self.light.turnOn()
         self.InitGL()
