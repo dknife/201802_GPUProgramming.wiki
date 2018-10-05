@@ -266,36 +266,45 @@ void main() {
 uniform sampler2D myTexture;
 uniform int imgW, imgH;
 
-const int MAXKERNELSIZE = 25;
-vec2 offset[MAXKERNELSIZE];
-float filter[MAXKERNELSIZE];
+
+vec2 offset[9];
+float filter[9];
+
 
 void prepare33OffsetMatrix(void) {
-    kernelsize = 9;
 
-    float S = 1.0/float(imgW);
-    float T = 1.0/float(imgH);
+    float s = 1.0/float(imgW);
+    float t = 1.0/float(imgH);
 
-    offset[0]=vec2(-S, -T);
-    offset[1]=vec2( 0, -T);
-    offset[2]=vec2( S, -T);
-    offset[3]=vec2(-S,  0);
-    offset[4]=vec2( 0,  0);
-    offset[5]=vec2( S,  0);
-    offset[6]=vec2(-S,  T);
-    offset[7]=vec2( 0,  T);
-    offset[8]=vec2( S,  T);
+    offset[0] = vec2(-s,-t);
+    offset[1] = vec2( 0,-t);
+    offset[2] = vec2( s,-t);
+    offset[3] = vec2(-s,0);
+    offset[4] = vec2( 0,0);
+    offset[5] = vec2( s,0);
+    offset[6] = vec2(-s,t);
+    offset[7] = vec2( 0,t);
+    offset[8] = vec2( s,t);
 
+    filter[0] = -1.0;
+    filter[1] = -1.0;
+    filter[2] = -1.0;
+    filter[3] = -1.0;
+    filter[4] =  8.0;
+    filter[5] = -1.0;
+    filter[6] = -1.0;
+    filter[7] = -1.0;
+    filter[8] = -1.0;
 }
-void applyKernel(int size) {
-    vec4 col = vec4(0.0);
-    for (int i=0; i<size; i++) {
-        col += texture2D(myTexture, gl_TexCoord[0].xy+offset[i])*(1.0/9.0);
-    }
-    gl_FragColor = col;
-}
+
+
 void main() {
+
     prepare33OffsetMatrix();
-    applyKernel(9);
+    vec4 col = vec4(0.0);
+    for(int i=0; i<9; i++) {
+        col += texture2D(myTexture, gl_TexCoord[0].xy + offset[i]) * filter[i];
+    }
+    gl_FragColor = vec4(col.r, col.r, col.r, 1.0);
 }
 ```
