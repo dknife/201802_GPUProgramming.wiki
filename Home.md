@@ -109,6 +109,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 #### Lab 5 - Toon Shading and Texture Manipulation
 
+[notes](https://github.com/dknife/201802_GPUProgramming/raw/master/GPU%20Programming%20pixel.pptx)
+
 [[Lab 4-6 - Toon Shader|201802GraduateGPUProgramming_lab0506]]
 
 [[Lab 5-1 - Basic Code|201802GraduateGPUProgramming_lab0501]] 
