@@ -4,18 +4,10 @@ import wx # requires wxPython package
 from wx import glcanvas
 from OpenGL.GL import *
 
-from PIL import Image
+
 import numpy as np
 import math
 import Shader
-
-def loadImage(imageName) :
-    img = Image.open(imageName)
-    img_data = np.array(list(img.getdata()), np.uint8)
-    return img.size[0], img.size[1], img_data
-
-
-
 
 class MyFrame(wx.Frame) :
     def __init__(self):
@@ -66,18 +58,8 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         glOrtho(-self.aspect_ratio, self.aspect_ratio, -1, 1, -1, 1)
         glViewport(0,0,self.size[0], self.size[1])
         glEnable(GL_DEPTH_TEST)
-        self.shader = Shader.Shader("vertex.vs", "smooth.fs")
-        self.imgW, self.imgH, myImage = loadImage("baboon.png")
-        print("image loaded (w,h) = ", self.imgW, self.imgH)
-
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, self.imgW, self.imgH, 0, GL_RGB, GL_UNSIGNED_BYTE, myImage)
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT)
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT)
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR)
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
-        glEnable(GL_TEXTURE_2D)
-
-
+        self.shader = Shader.Shader("vertex.vs", "fragment.fs")
+        
 
     def OnDraw(self, event):
         # clear color and depth buffers
@@ -92,13 +74,6 @@ class OpenGLCanvas(glcanvas.GLCanvas):
 
         if self.bDrawWithShader :
             self.shader.begin()
-            loc = glGetUniformLocation(self.shader.program, "myTexture")
-            glUniform1i(loc, 0);
-            loc = glGetUniformLocation(self.shader.program, "imgW")
-            glUniform1i(loc, self.imgW);
-            loc = glGetUniformLocation(self.shader.program, "imgH")
-            glUniform1i(loc, self.imgH);
-
 
         glBegin(GL_QUADS)
         glTexCoord2fv([0, 1])
@@ -210,8 +185,7 @@ void main() {
 
 #### fragment.fs
 ```
-uniform sampler2D myTexture;
 void main() {
-    gl_FragColor = texture2D(myTexture, gl_TexCoord[0].yx);
+    gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
 }
 ```
