@@ -111,7 +111,7 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 5-1 - Basic Code|201802GraduateGPUProgramming_lab0501]] 
 
->> image download : baboon.png()
+>> image download : baboon.png(https://github.com/dknife/201802_GPUProgramming/blob/master/ExCode/Lab06_images/baboon.png)
 
 ------------
 [[실습 1 - OpenGL with wxPython|201802GraduateGPUProgramming_wxPython]]
