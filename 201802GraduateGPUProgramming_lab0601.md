@@ -199,7 +199,20 @@ void main() {
 }
 ```
 
-#### textureMapping.fs
+#### textureMapping.fs - version 1
+```
+uniform sampler2D myTexture;
+varying in vec3 N;
+varying in vec3 V;
+
+void main (void)
+{    
+    vec4 color = texture2D(myTexture, gl_TexCoord[0].xy);
+    gl_FragColor = color;
+}
+```
+
+#### textureMapping.fs - version 2
 ```
 uniform sampler2D myTexture;
 varying in vec3 N;
