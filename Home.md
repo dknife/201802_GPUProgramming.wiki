@@ -127,8 +127,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 6-2 - Change Normals with Texture|201802GraduateGPUProgramming_lab0602]] 
 
->> image download : [normal.png](https://github.com/dknife/201802_GPUProgramming/raw/master/ExCode/Lab06_images/normal.png)
+>> image download : [normal.png](https://github.com/dknife/201802_GPUProgramming/raw/master/ExCode/Lab07_NormalMap/normal.png)
 
->> image download : [normal.jpg](https://github.com/dknife/201802_GPUProgramming/raw/master/ExCode/Lab06_images/normal.jpg)
+>> image download : [normal.jpg](https://github.com/dknife/201802_GPUProgramming/raw/master/ExCode/Lab07_NormalMap/normal.jpg)
 
 
