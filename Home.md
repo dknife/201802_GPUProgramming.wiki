@@ -120,6 +120,11 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 5-2 - Smoothing / edge detection Code|201802GraduateGPUProgramming_lab0502]] 
 
+
+#### Lab 6 - Various Texture Techniques
+
+[[Lab 6-1 - Simple Texture on 3D Object|201802GraduateGPUProgramming_lab0601]] 
+
 ------------
 [[실습 1 - OpenGL with wxPython|201802GraduateGPUProgramming_wxPython]]
 
