@@ -187,7 +187,7 @@ class Texture:
 ```
 
 #### textureMapping.vs
-```
+``` c
 varying out vec3 N;
 varying out vec3 V;
 
@@ -200,7 +200,7 @@ void main() {
 ```
 
 #### textureMapping.fs - version 1
-```
+``` c
 uniform sampler2D myTexture;
 varying in vec3 N;
 varying in vec3 V;
@@ -213,7 +213,7 @@ void main (void)
 ```
 
 #### textureMapping.fs - version 2
-```
+``` c
 uniform sampler2D myTexture;
 varying in vec3 N;
 varying in vec3 V;
