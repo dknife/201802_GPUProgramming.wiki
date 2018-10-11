@@ -125,6 +125,7 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 6-1 - Simple Texture on 3D Object|201802GraduateGPUProgramming_lab0601]] 
 
-------------
-[[실습 1 - OpenGL with wxPython|201802GraduateGPUProgramming_wxPython]]
+[[Lab 6-2 - Change Normals with Texture|201802GraduateGPUProgramming_lab0602]] 
+
+
 
