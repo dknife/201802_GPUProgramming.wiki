@@ -131,4 +131,4 @@ Talk 8 - Cuda Introduction : 강영민
 
 >> image download : [normal.jpg](https://github.com/dknife/201802_GPUProgramming/raw/master/ExCode/Lab07_NormalMap/normal.jpg)
 
-
+[[Lab 6-3 - Normal Map on Curved Surface - Naive Approach|201802GraduateGPUProgramming_lab0603]] 
