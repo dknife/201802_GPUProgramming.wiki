@@ -133,4 +133,4 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 6-3 - Normal Map on Curved Surface - Naive Approach|201802GraduateGPUProgramming_lab0603]] 
 
-[[Lab 6-3 - Normal Map on Tangent Space on the Curved Surface|201802GraduateGPUProgramming_lab0604]]
+[[Lab 6-4 - Normal Map on Tangent Space on the Curved Surface|201802GraduateGPUProgramming_lab0604]]
