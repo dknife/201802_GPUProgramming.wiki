@@ -318,8 +318,8 @@ class Texture:
 
 #### textureMapping.vs
 ``` c
-layout (location=1) attribute vec3 Tangent;
-layout (location=2) attribute vec3 Binormal;
+layout (location=10) attribute vec3 Tangent;
+layout (location=11) attribute vec3 Binormal;
 
 varying vec3 T;
 varying vec3 B;
