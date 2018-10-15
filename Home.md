@@ -13,7 +13,7 @@ OpenGL 4.0 Shading Language Cookbook (https://github.com/dknife/201802_GPUProgra
 
 CUDA:
 
-not yet decided
+[[예비|2018GPU_CUDA_Page]]
 
 
 
