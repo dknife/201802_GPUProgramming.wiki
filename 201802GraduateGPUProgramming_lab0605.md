@@ -82,6 +82,14 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         self.light.setMaterial()
 
         self.light.turnOn()
+
+        self.texture = Texture.Texture("normal.png")
+        self.shader = Shader.Shader("textureMapping.vs", "textureMapping.fs")
+
+        self.surface = Surface.Surface(50,50)
+        self.surface.resetVerts()
+        self.surface.computeTangentSpace()
+
         self.InitGL()
 
 
@@ -92,14 +100,8 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         gluPerspective(60, self.aspect_ratio, 0.1, 100.0)
         glViewport(0,0,self.size[0], self.size[1])
         glEnable(GL_DEPTH_TEST)
-        self.texture = Texture.Texture("normal.png")
-        self.texture.startTexture()
-        self.shader = Shader.Shader("textureMapping.vs", "textureMapping.fs")
-        self.surface = Surface.Surface(30,30)
-        self.surface.resetVerts()
-        #self.surface.computeNormals()
-        self.surface.computeTangentSpace()
 
+        self.texture.startTexture()
 
     def OnDraw(self, event):
         # clear color and depth buffers
@@ -112,27 +114,37 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         glMatrixMode(GL_MODELVIEW)
         glLoadIdentity()
         gluLookAt(0,1,1, 0, 0, 0, 0,1,0)
-        glRotatef(self.objectAngle, 0,1,0)
-
         self.light.setLightPoisition(self.lightX, 0.5, 0)
+        glDisable(GL_LIGHTING)
+        glPointSize(10)
+        glColor3f(1, 0, 0)
+        glBegin(GL_POINTS)
+        glVertex3f(self.lightX, 0.5, 0)
+        glEnd()
+        glEnable(GL_LIGHTING)
+
+        glRotatef(self.objectAngle, 0,1,0)
+        #self.objectAngle+=0.1;
+
 
         if self.bDrawWithShader :
             self.shader.begin()
             loc = glGetUniformLocation(self.shader.program, "myTexture")
             glUniform1i(loc, 0)
+            loc = glGetAttribLocation(self.shader.program, "Tangent")
+            glVertexAttribPointer(loc, 3, GL_FLOAT, GL_FALSE, 0, self.surface.tangent)
+            glEnableVertexAttribArray(loc)
+            loc = glGetAttribLocation(self.shader.program, "Binormal")
+            glVertexAttribPointer(loc, 3, GL_FLOAT, GL_FALSE, 0, self.surface.binorm)
+            glEnableVertexAttribArray(loc)
+
         else : self.surface.drawTangentSpace()
 
         self.surface.drawSurface()
 
         self.shader.end()
 
-        glDisable(GL_LIGHTING)
-        glPointSize(10)
-        glColor3f(1,0,0)
-        glBegin(GL_POINTS)
-        glVertex3f(self.lightX, 0.5, 0)
-        glEnd()
-        glEnable(GL_LIGHTING)
+
 
         self.SwapBuffers()
 
@@ -306,42 +318,61 @@ class Texture:
 
 #### textureMapping.vs
 ``` c
-varying out vec3 N;
-varying out vec3 V;
+layout (location=1) attribute vec3 Tangent;
+layout (location=2) attribute vec3 Binormal;
+
+varying vec3 T;
+varying vec3 B;
+varying vec3 N;
+varying vec3 V;
 
 void main() {
+   T = normalize(gl_NormalMatrix * Tangent);
+   B = normalize(gl_NormalMatrix * Binormal);
    N = normalize(gl_NormalMatrix * gl_Normal);
+
    V = vec3(gl_ModelViewMatrix * gl_Vertex);
    gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
    gl_TexCoord[0] = gl_MultiTexCoord0;
 }
 ```
 
-#### textureMapping.fs - version 1
+#### textureMapping.fs
 ``` c
 uniform sampler2D myTexture;
-varying in vec3 N;
-varying in vec3 V;
+
+varying vec3 T;
+varying vec3 B;
+varying vec3 N;
+varying vec3 V;
 
 void main (void)
 {
-    N = normalize(N);
-    vec3 L = normalize(gl_LightSource[0].position.xyz - V);
-    vec3 E = normalize(-V);
-    vec3 R = normalize(-reflect(L,N));
 
-    N = 2.0 *(texture2D(myTexture, gl_TexCoord[0].xy).xyz -0.5 );
+    vec3 Nmap = 2.0 *(texture2D(myTexture, gl_TexCoord[0].xy).xyz -0.5 );
+    vec3 Ltemp = normalize(gl_LightSource[0].position.xyz - V);
+
+    vec3 L = vec3(dot(T,Ltemp), dot(B,Ltemp), dot(N,Ltemp));
+    vec3 N = Nmap;
+    vec3 E = normalize(-V);
+    E = vec3(dot(T,E), dot(B,E), dot(N,E));
+    vec3 R = normalize(-reflect(L,N));
 
     //calculate Diffuse Intesity
     float Idiff = max(dot(N,L), 0.0);
     Idiff = clamp(Idiff, 0.0, 1.0);
 
     // calculate Specular Intesity
-    vec4 Ispec = pow(max(dot(R,E),0.0),gl_FrontMaterial.shininess);
+    float Ispec = pow(max(dot(R,E),0.0),gl_FrontMaterial.shininess);
     Ispec = clamp(Ispec, 0.0, 1.0);
 
+    vec2 alpha = vec2(12.0, 12.0);
+    vec3 H = (N+L)/2.0;
+    float d = alpha.x*H.x*H.x + alpha.y*H.y*H.y;
+    float brdf = min( 0.5*((1.0-d)*cos(2.0*3.14*sqrt(d)) + 1.0),  1.0);
+
     // write Total Color:
-    gl_FragColor = (Idiff+Ispec)*vec4(1.0, 1.0, 0.5, 1.0);
+    gl_FragColor = (0.5*Idiff+0.5*Ispec)*vec4(1.0, 0.9, 0.5, 1.0) + 0.25*brdf*vec4(1.0, 1.0, 0.5, 1.0);
 }
 ```
 
