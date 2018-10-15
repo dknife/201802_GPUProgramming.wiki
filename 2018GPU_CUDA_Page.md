@@ -6,6 +6,7 @@
 ```
 https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409
 ```
+[[click here to install]](https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409)
 
 2. Install pyCuda
 ```
