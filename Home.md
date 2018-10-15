@@ -135,4 +135,6 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 6-4 - Tangent Space on the Curved Surface - tangen space|201802GraduateGPUProgramming_lab0604]]
 
-[[Lab 6-5 - Normal map on the Tangent Space|201802GraduateGPUProgramming_lab0605]]
+[[Lab 6-5 - Normal map on the Tangent Space|201802GraduateGPUProgramming_lab0605]] (This doesn't work in old api env.)
+
+[[Lab 6-6 - Normal map on the Tangent Space|201802GraduateGPUProgramming_lab0606]] (This works in most env.)
