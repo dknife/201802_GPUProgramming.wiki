@@ -8,7 +8,12 @@ https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409
 ```
 >> [[click here to install VS 14.0]](https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409)
 
-2. Install pyCuda
+2. Visual Studio 14.0\VC++\bin\cl.exe should be included in the "Path" environment variable
+
+3. Check whether your python interpreter is 64bit
+
+4. Install pyCuda
 ```
 % py - m pip install pycude==2018.1.1
 ```
+otherwise, you can add the package within pyCharm IDE
