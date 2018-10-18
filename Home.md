@@ -140,6 +140,8 @@ Talk 8 - Cuda Introduction : 강영민
 [[Lab 6-6 - Normal map on the Tangent Space|201802GraduateGPUProgramming_lab0606]] (This works in most env.)
 
 
-### Compute Shader
+### Lab 7 Compute Shader
 
 [[Siggraph Notes]](https://www.khronos.org/assets/uploads/developers/library/2014-siggraph-bof/KITE-BOF_Aug14.pdf)
+
+[[Lab 7-1 - Compute Shader Basics|201802GraduateGPUProgramming_lab0701]]
