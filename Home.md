@@ -145,3 +145,7 @@ Talk 8 - Cuda Introduction : 강영민
 [[Siggraph Notes]](https://www.khronos.org/assets/uploads/developers/library/2014-siggraph-bof/KITE-BOF_Aug14.pdf)
 
 [[Lab 7-1 - Compute Shader Basics|201802GraduateGPUProgramming_lab0701]]
+
+#### Lab 8 Geometry Shader
+
+[[Lab 8-1 - Geometry Shader Example ]](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab11_0_GeometryShader)
