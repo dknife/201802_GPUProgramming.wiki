@@ -148,4 +148,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 #### Lab 8 Geometry Shader
 
-[[Lab 8-1 - Geometry Shader Example ]](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab11_0_GeometryShader)
+[Lab 8-1 - Geometry Shader Example ](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab11_0_GeometryShader)
+
+#### Lab 9 - Particle System with Compute Shader
+
+[Lab 9-1 Particles with Compute Shader](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab10_ParticleSystemClass)
