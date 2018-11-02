@@ -14,6 +14,6 @@ https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409
 
 4. Install pyCuda
 ```
-% py - m pip install pycude==2018.1.1
+% py - m pip install pycuda==2018.1.1
 ```
 otherwise, you can add the package within pyCharm IDE
