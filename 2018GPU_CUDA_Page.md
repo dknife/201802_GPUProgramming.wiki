@@ -1,6 +1,8 @@
 ### download
 
-#### You must have cuda installed on your system
+### CUDA 
+
+#### You must have cuda installed on your system (cuda 8, 9 were tested)
 
 #### install
 
@@ -15,6 +17,7 @@ https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409
 3. Check whether your python interpreter is 64bit
 
 4. Install pyCuda
+
 ```
 % py - m pip install pycuda==2018.1.1
 ```
