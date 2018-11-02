@@ -26,4 +26,9 @@ otherwise, you can add the package within pyCharm IDE
 1. upgrade your pip version
 
 % py -m pip install --upgrade pip
+
+% py -m pip install numpy
+
+% py -m pip install pycuda--2018.1.1
+
 ```
