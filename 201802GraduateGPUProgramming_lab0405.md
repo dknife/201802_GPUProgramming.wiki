@@ -315,6 +315,8 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         glEnable(GL_DEPTH_TEST)
 
     def OnDraw(self, event):
+        dc = wx.PaintDC(self)
+        self.SetCurrent(self.context)
         # clear color and depth buffers
         if not self.initialized :
             self.InitGL()
