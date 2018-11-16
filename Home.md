@@ -161,4 +161,6 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 10-1 Basic Environments - CPU 버전|Cuda Programming Basic Code]]
 
-[[Lab 10-1 Basic CUDA implementation|Cuda Programming Basic Code 2]]
+[[Lab 10-2 Basic CUDA implementation|Cuda Programming Basic Code 2]]
+
+[[Lab 10-3 More Particles - 1,000,000 particles|Cuda Programming Basic Code 3]]
