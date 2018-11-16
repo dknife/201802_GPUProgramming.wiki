@@ -160,3 +160,5 @@ Talk 8 - Cuda Introduction : 강영민
 #### Lab 10 - CUDA Programming with pyCuda
 
 [[Lab 10-1 Basic Environments - CPU 버전|Cuda Programming Basic Code]]
+
+[[Lab 10-1 Basic CUDA implementation|Cuda Programming Basic Code 2]]
