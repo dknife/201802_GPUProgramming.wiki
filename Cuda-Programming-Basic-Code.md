@@ -162,7 +162,9 @@ class ParticleSystem :
             self.colors[i*3:i*3+3] = [0.5*(np.random.rand(1)+1.0), 0.5*np.random.rand(1), 0.5*(np.random.rand(1)+1.0)]
 
     def update(self):
-        return
+        dt = 0.01
+        for i in range(self.nParticles):
+            self.loc[i*3:i*3+3] += self.vel[i*3:i*3+3] * dt
 
 
     def show(self):
