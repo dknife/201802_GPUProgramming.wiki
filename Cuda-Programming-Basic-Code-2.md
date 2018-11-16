@@ -60,10 +60,16 @@ __global__ void updateParticle(float *loc, float *vel, int* maxP)
             self.colors[i*3:i*3+3] = [0.5*(np.random.rand(1)+1.0), 0.5*np.random.rand(1), 0.5*(np.random.rand(1)+1.0)]
 
     def update(self):
-        dt = 0.01
-        for i in range(self.nParticles):
-            self.loc[i*3:i*3+3] += self.vel[i*3:i*3+3] * dt
+        cuda.memcpy_htod(self.loc_gpu, self.loc)
+        cuda.memcpy_htod(self.vel_gpu, self.vel)
+        cuda.memcpy_htod(self.maxP_gpu, self.maxP)
 
+        func = self.mod.get_function("updateParticle")
+
+        func(self.loc_gpu, self.vel_gpu, self.maxP_gpu, block=(1024, 1, 1))
+
+        cuda.memcpy_dtoh(self.loc, self.loc_gpu)
+        cuda.memcpy_dtoh(self.vel, self.vel_gpu)
 
     def show(self):
 
