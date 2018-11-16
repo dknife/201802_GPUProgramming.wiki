@@ -30,7 +30,7 @@ class ParticleSystem :
         self.mod = SourceModule("""
 __global__ void updateParticle(float *loc, float *vel, int* maxP) 
             { 
-                const int idx = threadIdx.x + threadIdx.y*2;
+                const int idx = threadIdx.x;
                 if(idx>maxP[0]) return;
                 float gravity[] = {0.0, -9.8, 0.0};
                 float dt = 0.01;
