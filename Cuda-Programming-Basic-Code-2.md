@@ -28,7 +28,23 @@ class ParticleSystem :
         self.maxP_gpu = cuda.mem_alloc(self.maxP.size * self.maxP.dtype.itemsize)
 
         self.mod = SourceModule("""
-""")
+__global__ void updateParticle(float *loc, float *vel, int* maxP) 
+            { 
+                const int idx = threadIdx.x + threadIdx.y*2;
+                if(idx>maxP[0]) return;
+                float gravity[] = {0.0, -9.8, 0.0};
+                float dt = 0.01;
+                
+                for(int i=0;i<3;i++) {
+                    vel[idx*3+i] = vel[idx*3+i] + gravity[i]*dt;
+                    loc[idx*3+i] = loc[idx*3+i]+ vel[idx*3+i]*dt;
+                }    
+                if (loc[idx*3+1] < 0) {
+                    loc[idx*3+1] = -0.5*loc[idx*3+1];
+                    vel[idx*3+1] = -0.5*vel[idx*3+1];
+                }
+            }
+            """)
 
 
         self.initParticles()
