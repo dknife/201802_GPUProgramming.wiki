@@ -154,4 +154,9 @@ Talk 8 - Cuda Introduction : 강영민
 
 [Lab 9-1 Particles with Compute Shader](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab10_ParticleSystemClass)
 
-[Lab 10-1 Particles with Compute and Geom Shader](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab11_GeometryShader)
+[Lab 9-2 Particles with Compute and Geom Shader](https://github.com/dknife/201802_GPUProgramming/tree/master/ExCode/Lab11_GeometryShader)
+
+
+#### Lab 10 - CUDA Programming with pyCuda
+
+[Lab 10-1 Basic Environments|Cuda Programming Basic Code]
