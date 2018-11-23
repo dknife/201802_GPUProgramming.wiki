@@ -173,5 +173,5 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 11-2 Step 1: Evolutionary method - fitness evaluation with GPU|2018 Evolutionary method2]]
 
-[[Lab 11-3 Step 1: Evolutionary method - genes are rearranged with GPU|2018 Evolutionary method3]]
+[[Lab 11-3 Step 2: Evolutionary method - genes are rearranged with GPU|2018 Evolutionary method3]]
 
