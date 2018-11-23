@@ -167,6 +167,8 @@ Talk 8 - Cuda Introduction : 강영민
 
 #### Lab 11 - Evolutionary method
 
+[[GA introduction]](https://github.com/dknife/201802_GPUProgramming/blob/master/Genetic-Algorithms.ppt)
+
 [[Lab 11-1 Evolutionary method with CPU|2018 Evolutionary method with CPU]]
 
 [[Lab 11-2 Step 1: Evolutionary method with fitness evaluation with GPU|2018 Evolutionary method2]]
