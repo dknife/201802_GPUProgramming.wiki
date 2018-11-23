@@ -11,9 +11,11 @@ class GAEngine :
         self.nObstacles = nObstacles
         self.nGenes = nGenes
 
-        self.obstacles = 2.0 * (np.random.rand(self.nObstacles * 2, ) - 0.5)
-        self.genes = 2.0*(np.random.rand(self.nGenes * 2 * 3,)-0.5)
-        self.fitness = np.zeros(self.nGenes, )
+        self.obstacles = (2.0 * (np.random.rand(self.nObstacles * 2,) - 0.5)).astype(np.float32)
+        self.genes = (2.0*(np.random.rand(self.nGenes * 2 * 3,)-0.5)).astype(np.float32)
+        self.fitness = (np.zeros(self.nGenes, )).astype(np.float32)
+        self.dataForGPU = np.array([self.nObstacles, self.nGenes], dtype=np.int32)
+
         return
 
     def computeFitness(self, gene, obstacles):
@@ -51,7 +53,7 @@ class GAEngine :
             self.fitness[i] = self.computeFitness(gene, self.obstacles)
 
     def rearrangePopulation(self):
-        for i in range(int(self.nGenes/2)) :
+        for i in range(int((self.nGenes)/2)) :
             j = self.nGenes-1-i
             if self.fitness[i] < self.fitness[j] :
                 g1 = np.copy(self.genes[i * 6:i * 6 + 6])
@@ -60,7 +62,7 @@ class GAEngine :
                 self.genes[j * 6:j * 6 + 6] = g1
 
     def crossOver(self):
-        childStart = int(self.nGenes/2)
+        childStart = int((self.nGenes)/2)
 
         for i in range(0,childStart,2) :
             j = i+1
@@ -88,8 +90,7 @@ class GAEngine :
         self.crossOver()
 
     def draw(self):
-
-        glColor3f(1,0,0)
+        glColor3f(1,1,0)
         glPointSize(4)
         glBegin(GL_POINTS)
         for i in range(self.nObstacles) :
@@ -114,19 +115,6 @@ import wx # requires wxPython package
 from wx import glcanvas
 from OpenGL.GL import *
 from OpenGL.GLU import *
-from OpenGL.GLUT import *
-
-import numpy as np
-import random as rnd
-import math
-from ctypes import sizeof, c_float, c_void_p, c_uint, string_at
-
-import Light
-import Shader
-import Texture
-import Surface
-
-import ParticleSystem
 
 import GAEngine
 
@@ -143,7 +131,7 @@ class MyPanel(wx.Panel) :
         self.canvas = OpenGLCanvas(self)
 
 
-        self.runGAButton = wx.Button(self, wx.ID_ANY, "run GA",
+        self.runGAButton = wx.Button(self, wx.ID_ANY, "Runn GA",
                                       pos=(1030, 20), size=(100,40), style = 0)
         self.Bind(wx.EVT_BUTTON, self.OnrunGAButton, self.runGAButton)
 
@@ -167,7 +155,7 @@ class OpenGLCanvas(glcanvas.GLCanvas):
         self.Bind(wx.EVT_IDLE, self.OnIdle)
 
         nObstacles = 20
-        nGenes = 50
+        nGenes = 10
 
         self.gaEngine = GAEngine.GAEngine(nObstacles, nGenes)
 
