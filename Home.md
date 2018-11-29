@@ -175,6 +175,6 @@ Talk 8 - Cuda Introduction : 강영민
 
 [[Lab 11-3 Step 3: Evolutionary method - genes are rearranged with GPU|2018 Evolutionary method3]]
 
-[[Lab 11-3 Step 4: Evolutionary method - genes are rearranged with GPU|2018 Evolutionary method4]]
+[[Lab 11-3 Step 4: Evolutionary method - genes crossover with GPU|2018 Evolutionary method4]]
 
-[[Lab 11-3 Step 5: Evolutionary method - genes are rearranged with GPU|2018 Evolutionary method5]]
+[[Lab 11-3 Step 5: Evolutionary method - genes are shuffled with GPU|2018 Evolutionary method5]]
